@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRACCSA · Transporte a la medida</title>
+<meta name="description" content="Transportes Campos Castillo S.A. (TRACCSA): turismo, estudiantes, trabajadores, traslados ejecutivos, materiales y carga desde Cariari de Pococí. Más de 25 años transportando confianza.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;0,800;1,700;1,800;1,900&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: cálido, directo y de tú, como habla TRACCSA en su propio sitio; seguro sin presumir.
+IDEA: un boleto de viaje: la cotización se llena como un boleto y cada bus tiene su ficha con fotos reales.
+PICTURE: la flota real con murales de fauna costarricense a sangre, y una foto propia en cada unidad y cada destino.
+COLOUR and TYPE: azul TRACCSA dominante, azul noche de soporte, amarillo de los rótulos TURISMO como acento, turquesa heredado de TCC; Archivo itálica gruesa como el logo + Public Sans.
+LAYOUT: portada con cotización rápida, accesos a servicios, catálogo filtrable con fichas, boleto, destinos, reseñas, historia, contacto y firma RF.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f8fb,#0a1220);--card:light-dark(#ffffff,#121d31);--ink:light-dark(#0d1b2e,#e8eef7);--mute:light-dark(#55657a,#9fb0c6);
+--line:light-dark(#dde4ee,#22314b);--soft:light-dark(#e9f0fb,#13213a);--blue:#1747a6;--blue2:light-dark(#1747a6,#6b98f2);--deep:#0b2a63;--night:#071a3f;--teal:#0fa39b;--teal2:light-dark(#0b8a83,#3fd0c6);--sun:#f6b916;
+--sans:"Public Sans",system-ui,-apple-system,sans-serif;--disp:Archivo,system-ui,-apple-system,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--disp);line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,46px);font-weight:800;letter-spacing:-.01em}
+h3{font-size:19px;font-weight:800}
+p{margin:0}
+button{font-family:inherit}
+.band{padding:clamp(52px,6.5vw,100px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);font-size:17px;max-width:64ch;margin-top:14px}
+.head{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-end;justify-content:space-between;margin-bottom:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:700 16px var(--sans);text-decoration:none;cursor:pointer;transition:transform .15s,filter .15s,background .15s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.btn.sun{background:var(--sun);color:#0d1b2e}.btn.blue{background:var(--blue);color:#fff}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn.line{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn svg{width:20px;height:20px;flex:none}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* encabezado */
+.top{position:sticky;top:0;z-index:60;background:#fff;color:#0d1b2e;box-shadow:0 1px 0 #dde4ee}
+.top .wrap{display:flex;align-items:center;gap:18px;padding:8px max(4vw,14px);max-width:1340px}
+.logo img{height:48px;width:auto}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{padding:10px 12px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px;color:#24344a}
+.nav a:hover,.nav a.on{background:#e9f0fb;color:#1747a6}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#55657a;white-space:nowrap}
+.dot{width:9px;height:9px;border-radius:50%;background:#aab4c2;flex:none}.dot.on{background:#16a34a;box-shadow:0 0 0 4px #16a34a22}
+.menu{display:none;margin-left:auto;background:none;border:0;width:46px;height:46px;cursor:pointer;color:#0d1b2e;border-radius:10px}
+@media(max-width:1060px){.top .status{display:none}}
+@media(max-width:940px){.nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;background:#fff;padding:8px 14px 16px;box-shadow:0 12px 24px -12px #0003}.nav.open{display:flex}.nav a{padding:14px 12px;font-size:17px}.menu{display:grid;place-items:center}.top .btn{display:none}}
+/* portada */
+.hero{position:relative;color:#fff;background:radial-gradient(900px 500px at 85% 10%,#1747a6aa,#0000),radial-gradient(700px 500px at 0% 100%,#0fa39b33,#0000),var(--deep);overflow:hidden}
+.hero .wrap{position:relative;width:100%;padding:clamp(40px,6vw,80px) max(5vw,16px) clamp(40px,5vw,64px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr);gap:clamp(28px,4vw,56px);align-items:end;max-width:1340px}
+.hvis{position:relative;align-self:end}
+.pano{grid-column:1/-1;position:relative;margin-top:clamp(8px,2vw,20px)}
+.pano img{width:100%;height:auto;aspect-ratio:2.5/1;object-fit:cover;object-position:50% 92%;border-radius:26px;box-shadow:0 40px 80px -30px #000c;outline:1px solid #ffffff1f}
+.pano .cap{position:absolute;left:16px;bottom:16px;background:#071a3fcc;color:#fff;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;backdrop-filter:blur(6px)}
+.kick{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:#ffe08a;margin-bottom:14px}
+.kick i{width:22px;height:2px;background:var(--sun)}
+.hero h1{font-size:clamp(40px,5.8vw,74px);font-weight:900;font-style:italic;letter-spacing:-.015em;max-width:14ch}
+.hero .sub{font:italic 700 clamp(19px,2vw,24px)/1.25 var(--disp);color:var(--sun);margin-top:14px}
+.hero p.tx{font-size:17px;max-width:46ch;margin-top:14px;color:#dce6f6}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.ticket{background:#fff;color:#0d1b2e;border-radius:20px;padding:22px;box-shadow:0 30px 60px -20px #000a;position:relative}
+.ticket::before,.ticket::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#0b2a63;top:96px}
+.ticket::before{left:-11px}.ticket::after{right:-11px}
+.ticket h3{font-size:18px;padding-bottom:16px;border-bottom:2px dashed #dde4ee;margin-bottom:16px}
+.ticket h3 small{display:block;font:500 13px var(--sans);color:#55657a;margin-top:4px}
+.qgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.qgrid .full{grid-column:1/-1}
+label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:5px}
+.ticket label{color:#55657a}
+input,select,textarea{display:block;width:100%;max-width:100%;font:16px var(--sans);padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;height:48px;line-height:22px;text-align:left}
+input::-webkit-date-and-time-value{text-align:left;margin:0}
+.ticket input{background:#f6f8fb;border-color:#dde4ee;color:#0d1b2e}
+textarea{min-height:92px;resize:vertical}
+.ticket .btn{width:100%;margin-top:14px}
+.trust{background:var(--deep);color:#fff;border-top:1px solid #ffffff1f}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:24px max(5vw,16px)}
+.trust b{display:block;font:italic 900 clamp(28px,3.2vw,40px)/1 var(--disp);color:var(--sun)}
+.trust span{font-size:14px;color:#c9d6ea;display:block;margin-top:4px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.pano img{aspect-ratio:16/10;object-position:22% 92%}.trust .wrap{grid-template-columns:1fr 1fr}}
+/* servicios */
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px 48px;align-items:end;margin-bottom:34px}
+.ctp{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.ctp svg{width:36px;height:36px;color:var(--teal2);flex:none}
+.ctp b{display:block}.ctp span{color:var(--mute);font-size:15px}
+@media(max-width:860px){.intro{grid-template-columns:1fr}}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.s{position:relative;border-radius:20px;overflow:hidden;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;background:#0b2a63;isolation:isolate}
+.s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s}
+.s:hover img{transform:scale(1.05)}
+.s::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0000 30%,#071a3fe6 78%)}
+.s .b{padding:20px}
+.s .cnt{display:inline-block;font-size:12px;font-weight:700;background:var(--sun);color:#0d1b2e;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.s h3{font:italic 900 26px/1.05 var(--disp)}
+.s p{color:#dbe5f4;font-size:15px;margin-top:6px;max-width:40ch}
+.s .acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.s .acts{align-items:center}.s .acts button,.s .acts a{box-sizing:border-box;height:44px;padding:0 18px;border-radius:999px;font:700 14px/1 var(--sans);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;margin:0}
+.s .acts .v{background:#fff;color:#0d1b2e;border:1.5px solid #fff}.s .acts .c{background:#ffffff22;color:#fff;border:1.5px solid #ffffff66}
+@media(max-width:960px){.svc{grid-template-columns:1fr 1fr}}@media(max-width:600px){.svc{grid-template-columns:1fr}.s{min-height:300px}}
+/* flota */
+.fleetb{background:var(--soft)}
+.tabs{position:sticky;top:64px;z-index:20;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 0;margin:-10px 0 14px;background:var(--soft)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px var(--sans);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.tab small{font-size:12px;font-weight:700;color:var(--mute);background:var(--soft);border-radius:999px;padding:1px 7px}
+.tab[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}.tab[aria-pressed=true] small{background:#ffffff2e;color:#fff}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
+.field{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:4px 6px 4px 14px}
+.field label{margin:0;white-space:nowrap;color:var(--ink)}
+.field input,.field select{border:0;min-height:42px;background:var(--soft);width:auto}
+.field input{width:96px}
+.catd{background:var(--card);border-left:4px solid var(--sun);border-radius:0 14px 14px 0;padding:14px 18px;margin-bottom:16px;color:var(--mute);font-size:15px}
+.catd b{color:var(--ink)}
+.fhint{font-size:14px;color:var(--mute);margin-bottom:16px;min-height:1.4em}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.u{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;position:relative;transition:box-shadow .2s,transform .2s}
+.u:hover{box-shadow:0 18px 36px -22px #0b2a6370;transform:translateY(-2px)}
+.u.best{box-shadow:0 0 0 2.5px var(--teal)}
+.u .ph{position:relative;aspect-ratio:4/3;background:var(--soft);border:0;padding:0;cursor:zoom-in;display:block;width:100%;overflow:hidden}
+.u .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.u:hover .ph img{transform:scale(1.04)}
+.u .ph .n{position:absolute;right:10px;bottom:10px;background:#071a3fcc;color:#fff;font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;display:flex;gap:5px;align-items:center}
+.u .ph .n svg{width:14px;height:14px}
+.u .ph .sil{position:absolute;inset:0;display:grid;place-items:center;color:var(--blue2);opacity:.55}
+.u .ph .sil svg{width:70%;height:auto}
+.u .ph .soon{position:absolute;left:10px;bottom:10px;font-size:12px;font-weight:700;color:var(--mute)}
+.chips{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--sun);color:#0d1b2e}
+.chip.t{background:var(--teal);color:#fff}.chip.k{background:#fff;color:#0b2a63}
+.u .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.u .meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}
+.u h3{font-size:18px}
+.u .cap{font:italic 800 28px/1 var(--disp);margin-top:2px}.u .cap small{font:600 13px var(--sans);color:var(--mute);font-style:normal}
+.eq{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}.eq span{font-size:12px;padding:3px 8px;border-radius:6px;background:var(--soft);color:var(--mute)}
+.u .row{display:flex;gap:8px;margin-top:auto;padding-top:10px}
+.u .row button{flex:1;min-height:44px;border-radius:12px;font:700 15px var(--sans);cursor:pointer}
+.u .row .o{border:1.5px solid var(--line);background:none;color:var(--ink)}
+.u .row .q{border:0;background:var(--blue);color:#fff}
+.more{text-align:center;margin-top:22px}
+.empty{padding:30px;text-align:center;color:var(--mute);background:var(--card);border-radius:16px;grid-column:1/-1}
+/* visor */
+.viewer{position:fixed;inset:0;z-index:100;background:#050b16eb;display:none;align-items:center;justify-content:center;padding:16px}
+.viewer.on{display:flex}
+.vbox{width:min(1100px,100%);max-height:calc(100dvh - 32px);background:var(--card);color:var(--ink);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.vgal{position:relative;background:#000;min-height:300px}
+.vtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:100%;scrollbar-width:none}
+.vtrack::-webkit-scrollbar{display:none}
+.vtrack img{flex:0 0 100%;width:100%;height:100%;max-height:calc(100dvh - 32px);object-fit:contain;scroll-snap-align:center;background:#000}
+.vnav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:#ffffffe6;color:#0d1b2e;font-size:20px;cursor:pointer;box-shadow:0 6px 16px #0006}
+.vnav.p{left:12px}.vnav.n{right:12px}
+.vcount{position:absolute;left:12px;top:12px;background:#000a;color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
+.vinfo{padding:24px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.vinfo .k{font-size:13px;font-weight:700;color:var(--teal2)}
+.vinfo h3{font:italic 900 30px/1.05 var(--disp)}
+.vinfo p{color:var(--mute);font-size:15px}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.specs div{background:var(--soft);border-radius:12px;padding:10px 12px}.specs small{display:block;font-size:12px;color:var(--mute)}.specs b{font:800 18px var(--disp)}
+.thumbs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:thin;padding-bottom:4px}
+.thumbs button{flex:none;width:72px;height:54px;border-radius:8px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:none}
+.thumbs button[aria-current=true]{border-color:var(--sun)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.vinfo .btn{margin-top:auto}
+.vx{position:absolute;top:22px;right:22px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#0d1b2e;font-size:24px;cursor:pointer;z-index:2;box-shadow:0 6px 16px #0006}
+@media(max-width:820px){.vbox{grid-template-columns:1fr;overflow-y:auto}.vgal{height:min(56vh,420px)}.vtrack img{max-height:min(56vh,420px)}.vx{top:12px;right:12px}}
+/* cotizador */
+.quote{background:var(--blue);color:#fff}
+.quote .lead{color:#d4e0f5}
+.qwrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+.form{background:var(--card);color:var(--ink);border-radius:22px;padding:clamp(18px,3vw,30px)}
+.form fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
+.form legend{font:800 18px var(--disp);margin-bottom:12px;display:flex;gap:10px;align-items:center;padding:0}
+.form legend i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--sun);color:#0d1b2e;display:grid;place-items:center;font-size:14px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.g2 .full{grid-column:1/-1}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:relative}
+.types input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;min-height:0;padding:0;left:0;top:0}
+.types label{margin:0;min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;border:1.5px solid var(--line);border-radius:12px;padding:8px;font-size:14px;color:var(--ink);cursor:pointer}
+.types input:checked+label{border-color:var(--blue2);background:var(--soft);color:var(--blue2);box-shadow:inset 0 0 0 1px var(--blue2);font-weight:700}
+.types input:focus-visible+label{outline:3px solid var(--sun)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;cursor:pointer;color:var(--ink);margin:0}
+.sw input{width:22px;height:22px;min-height:0;accent-color:var(--blue);flex:none}
+.err{color:#d23b3b;font-size:14px;margin-top:4px;min-height:1.2em;font-weight:600}
+@media(max-width:860px){.qwrap{grid-template-columns:1fr}}@media(max-width:520px){.types{grid-template-columns:1fr 1fr}.types label{font-size:13px}}
+.pass{position:sticky;top:92px;background:#fff;color:#0d1b2e;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -25px #000a}
+.pass .phd{background:var(--deep);color:#fff;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pass .phd img{height:30px;width:auto;background:#fff;border-radius:8px;padding:3px 6px}
+.pass .phd span{font-size:12px;color:#c9d6ea;text-align:right}
+.route{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:22px 22px 6px}
+.route div{font:800 20px/1.15 var(--disp);overflow-wrap:anywhere}.route div small{display:block;font:600 12px var(--sans);color:#55657a;margin-bottom:2px}
+.route div:last-child{text-align:right}
+.route svg{width:46px;height:24px;color:var(--teal)}
+.perf{border-top:2px dashed #dde4ee;margin:16px 0;position:relative}
+.perf::before,.perf::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--blue)}.perf::before{left:-11px}.perf::after{right:-11px}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;padding:0 22px}
+.rows small{display:block;font-size:12px;color:#55657a;font-weight:600}.rows b{font-size:15px;overflow-wrap:anywhere}
+.pass .acts{padding:20px 22px 14px;display:grid;gap:10px}
+.pass .note{font-size:13px;color:#55657a;padding:0 22px 20px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,24px);opacity:0;visibility:hidden;background:#0d1b2e;color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;z-index:120;transition:.3s;max-width:90vw;text-align:center}
+.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+/* destinos */
+.dchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.d{border:0;padding:0;text-align:left;cursor:zoom-in;background:var(--card);border-radius:18px;overflow:hidden;color:var(--ink);font:inherit;display:flex;flex-direction:column;box-shadow:inset 0 0 0 1px var(--line)}
+.d .im{position:relative;aspect-ratio:4/3;overflow:hidden}
+.d img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.d:hover img{transform:scale(1.05)}
+.pin{position:absolute;left:10px;top:10px;background:#fff;color:#0d1b2e;font-size:13px;font-weight:700;padding:5px 10px 5px 8px;border-radius:999px;display:flex;align-items:center;gap:4px;box-shadow:0 4px 12px #0003;max-width:calc(100% - 20px)}
+.pin svg{width:16px;height:16px;color:#16a34a;flex:none}
+.pin span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d .tx{padding:14px 16px 16px}
+.d .tx b{display:block;font:800 17px/1.2 var(--disp)}
+.d .tx span{font-size:14px;color:var(--mute)}
+.d .tg{display:inline-block;font-size:12px;font-weight:700;color:var(--teal2);margin-bottom:4px}
+/* reseñas */
+.revs{background:var(--deep);color:#fff}
+.revs .lead{color:#c9d6ea}
+.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.q{background:#ffffff0f;border:1px solid #ffffff24;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px;margin:0}
+.q .st{display:flex;gap:2px;color:var(--sun)}.q .st svg{width:16px;height:16px}
+.q blockquote{margin:0;font-size:18px;line-height:1.45}
+.q figcaption{margin-top:auto;color:#c9d6ea;font-size:14px;display:flex;align-items:center;gap:10px}
+.q figcaption i{font-style:normal;width:36px;height:36px;border-radius:50%;background:#ffffff1f;display:grid;place-items:center;font:800 15px var(--disp);color:#fff;flex:none}
+.q figcaption b{color:#fff;display:block}
+@media(max-width:900px){.qs{grid-template-columns:1fr 1fr}}@media(max-width:600px){.qs{grid-template-columns:1fr}}
+/* nosotros */
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.story .ph{border-radius:20px;overflow:hidden;position:relative}
+.story .ph img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.story .ph span{position:absolute;left:12px;bottom:12px;background:#fffffff2;color:#0d1b2e;font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px}
+.tl{list-style:none;padding:0;margin:24px 0 0;border-left:3px solid var(--teal);display:grid;gap:16px}
+.tl li{padding-left:20px;position:relative}
+.tl li::before{content:"";position:absolute;left:-10px;top:5px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:3px solid var(--teal)}
+.tl b{display:block;font-family:var(--disp);font-size:17px}.tl span{color:var(--mute);font-size:15px}
+.mv{margin-top:clamp(36px,5vw,60px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.mv article{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.mv .k{font:italic 900 24px var(--disp);color:var(--blue2)}
+.mv p{color:var(--mute);margin-top:8px}
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.v{border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.v img{width:100%;height:220px;object-fit:cover}
+.v div{padding:18px}.v p{color:var(--mute);font-size:15px;margin-top:6px}
+@media(max-width:860px){.story,.values,.mv{grid-template-columns:1fr}}
+/* preguntas */
+.faqw{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px 48px}
+.faq{display:grid;gap:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px}
+summary{cursor:pointer;padding:18px 52px 18px 20px;font-weight:700;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--blue2);transition:transform .2s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details p{padding:0 20px 18px;color:var(--mute)}
+@media(max-width:860px){.faqw{grid-template-columns:1fr}}
+/* contacto */
+.contact{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.place{position:relative;border-radius:20px;overflow:hidden;min-height:340px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
+.place img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.place::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0000 35%,#071a3fe6)}
+.place .b{padding:22px}
+.place h3{font:italic 900 26px var(--disp)}.place p{color:#dbe5f4;margin-top:4px}
+.place .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.place .links a{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 16px;border-radius:999px;background:#fff;color:#0d1b2e;text-decoration:none;font-weight:700;font-size:14px}
+.cards{display:grid;gap:14px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.c .k{font-size:13px;font-weight:700;color:var(--teal2)}
+.c strong{font:800 22px var(--disp);overflow-wrap:anywhere}
+.c .links{display:flex;flex-wrap:wrap;gap:8px}
+.c .links a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:10px;background:var(--soft);text-decoration:none;font-weight:600;font-size:14px;color:var(--blue2)}
+.hours{width:100%;border-collapse:collapse;font-size:15px}.hours td{padding:6px 0;border-bottom:1px solid var(--line)}.hours td:last-child{text-align:right;white-space:nowrap}
+.hours tr.today td{font-weight:700;color:var(--blue2)}
+@media(max-width:900px){.contact{grid-template-columns:1fr}}
+/* pie */
+footer{background:var(--night);color:#c9d6ea;padding:52px max(5vw,16px) 30px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+footer .chipl{background:#fff;display:inline-block;padding:8px 12px;border-radius:12px}footer .chipl img{height:42px;width:auto}
+footer h4{color:#fff;margin:0 0 10px;font:700 15px var(--sans)}
+footer a{display:block;text-decoration:none;padding:5px 0;color:#c9d6ea}footer a:hover{color:#fff}
+footer .slog{font:italic 800 18px var(--disp);color:var(--sun);margin-top:14px}
+.legal{max-width:1240px;margin:36px auto 0;padding-top:20px;border-top:1px solid #ffffff1f;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13px}
+@media(max-width:860px){footer .wrap{grid-template-columns:1fr 1fr}}@media(max-width:520px){footer .wrap{grid-template-columns:1fr}}
+/* firma RF */
+.rfsig{background:#040f26;padding:48px max(5vw,16px) 56px;text-align:center;color:#fff;position:relative;overflow:hidden;border-top:1px solid #ffffff14}
+.rfsig::before{content:"";position:absolute;left:50%;top:-40%;width:620px;height:420px;transform:translateX(-50%);background:radial-gradient(closest-side,#5b46ff2e,#0000);pointer-events:none}
+.rfsig .lock{position:relative;display:inline-flex;align-items:center;gap:12px;text-decoration:none}
+.rfsig .lock>span{display:flex;flex-direction:column;align-items:flex-end;line-height:1}
+.rfsig small{font:600 14px var(--sans);color:#b9c6da;margin-bottom:5px}
+.rfsig b{font:italic 900 clamp(32px,4.4vw,46px)/1 var(--disp);color:#fff;letter-spacing:-.01em}
+.flame{position:relative;height:clamp(78px,9.5vw,104px);aspect-ratio:312/203}
+.flame img{position:absolute;inset:0;width:100%;height:100%;animation:fl 3.2s ease-in-out infinite;transform-origin:50% 80%}
+.flame img+img{filter:blur(14px) saturate(1.6);opacity:.55;animation:gl 1.6s ease-in-out infinite alternate;z-index:-1}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(-1.5deg) scale(1);filter:brightness(1) hue-rotate(0deg)}25%{transform:translateY(-3px) rotate(1deg) scale(1.02);filter:brightness(1.12) hue-rotate(-8deg)}50%{transform:translateY(-1px) rotate(-.5deg) scale(1.01);filter:brightness(.96) hue-rotate(6deg)}75%{transform:translateY(-4px) rotate(1.5deg) scale(1.03);filter:brightness(1.15) hue-rotate(-4deg)}}
+@keyframes gl{from{opacity:.35;transform:scale(.96)}to{opacity:.7;transform:scale(1.08)}}
+.rfsig .tag2{position:relative;display:block;margin-top:14px;font:italic 800 18px var(--disp);background:linear-gradient(90deg,#8f98ff,#c9a2fb 55%,#ff9a6b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rfsig p{position:relative;max-width:46ch;margin:8px auto 0;font-size:15px;color:#b9c6da}
+.rfsig .rfbtn{position:relative;display:inline-flex;align-items:center;min-height:46px;padding:0 24px;margin-top:18px;border-radius:999px;background:linear-gradient(90deg,#4f5bff,#a855f7);color:#fff;font-weight:700;text-decoration:none;box-shadow:0 10px 30px -10px #a855f7aa}
+.rfsig .rfbtn:hover{filter:brightness(1.12)}
+/* acciones flotantes */
+.wa{position:fixed;right:18px;bottom:18px;z-index:70;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px #0008;text-decoration:none}
+.wa svg{width:32px;height:32px;color:#fff}
+.mbar{display:none}
+@media(max-width:700px){.wa{display:none}.mbar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;padding:8px 10px;padding-bottom:max(8px,env(safe-area-inset-bottom));background:#fffffff2;backdrop-filter:blur(8px);box-shadow:0 -6px 20px -10px #0004}
+.mbar a{min-height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:6px;font:700 15px var(--sans);text-decoration:none;color:#0d1b2e;background:#e9f0fb}
+.mbar a.w{background:#25d366;color:#fff}.mbar a.q{background:var(--sun)}
+.mbar svg{width:20px;height:20px}
+body{padding-bottom:70px}.toast{bottom:88px}}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="v-van" viewBox="0 0 240 70"><path fill="currentColor" d="M40 14h130c8 0 14 4 18 10l14 18c8 2 14 6 14 12v2c0 3-3 5-6 5h-14a14 14 0 0 0-28 0H86a14 14 0 0 0-28 0H40c-4 0-7-3-7-7V22c0-5 3-8 7-8z"/><path fill="#fff" opacity=".85" d="M44 22h26v16H44zm32 0h26v16H76zm32 0h26v16h-26zm32 0h26v16h-26zm32 0h4c6 0 10 3 13 8l5 8h-22z"/><circle cx="72" cy="60" r="9" fill="currentColor"/><circle cx="174" cy="60" r="9" fill="currentColor"/></symbol>
+ <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3z"/></symbol>
+ <symbol id="i-arrow" viewBox="0 0 48 24"><path d="M2 12h40m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-cam" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.5l1.3-6.6L2.5 9.3l6.6-.8z"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1z"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3l8 3v6c0 5-3.5 8.3-8 9-4.5-.7-8-4-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="top">
+ <div class="wrap">
+  <a class="logo" href="#inicio" aria-label="TRACCSA, ir al inicio"><img src="img/logo.jpg" alt="TRACCSA, Transportes Campos Castillo S.A." width="155" height="48"></a>
+  <nav class="nav" id="nav" aria-label="Principal">
+   <a href="#servicios">Servicios</a><a href="#flota">Flota</a><a href="#cotizar">Cotizar</a><a href="#destinos">Destinos</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a>
+  </nav>
+  <span class="status"><i class="dot" id="dot"></i><span id="stxt">Horario de oficina</span></span>
+  <a class="btn sun" href="#cotizar">Cotizar viaje</a>
+  <button class="menu" id="menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+ <div class="wrap">
+  <div>
+   <span class="kick"><i></i>Transportes Campos Castillo S.A.</span>
+   <h1>Siempre en movimiento, siempre seguros.</h1>
+   <p class="sub">Más de 25 años transportando confianza.</p>
+   <p class="tx">Desde Cariari de Pococí llevamos escuelas, empresas y turistas a todo Costa Rica y hasta Nicaragua, con conductor incluido.</p>
+   <div class="cta"><a class="btn sun" href="#cotizar">Solicita tu cotización</a><a class="btn ghost" href="#flota">Ver la flota</a></div>
+  </div>
+  <div class="hvis">
+  <form class="ticket" id="quick" aria-label="Cotización rápida">
+   <h3>¿Necesitas cotizar un servicio de transporte?<small>Cuéntanos lo básico y seguimos en el boleto.</small></h3>
+   <div class="qgrid">
+    <div><label for="qk-pax">Pasajeros</label><input id="qk-pax" type="number" min="1" max="500" inputmode="numeric" placeholder="Ej. 40"></div>
+    <div><label for="qk-date">Fecha</label><input id="qk-date" type="date"></div>
+    <div class="full"><label for="qk-to">¿A dónde van?</label><input id="qk-to" type="text" placeholder="Ej. La Fortuna, Puntarenas, Managua" autocomplete="off"></div>
+   </div>
+   <button class="btn blue" type="submit">Continuar cotización</button>
+  </form>
+  </div>
+  <figure class="pano" style="margin-left:0;margin-right:0;margin-bottom:0"><img src="img/r/flota-jaguar.jpg" alt="Flota de TRACCSA con murales de jaguar, rana y guacamaya" fetchpriority="high" width="1552" height="812"><figcaption class="cap">Parte de nuestra flota, lista para salir</figcaption></figure>
+ </div>
+</section>
+<div class="trust"><div class="wrap">
+ <div><b>+25</b><span>años de experiencia</span></div>
+ <div><b id="t-units">45</b><span>unidades para pasajeros</span></div>
+ <div><b id="t-range">6–78</b><span>plazas, del SUV al bus de dos pisos</span></div>
+ <div><b>CTP</b><span>todas las unidades con permisos del Consejo de Transporte Público</span></div>
+</div></div>
+
+<section class="band" id="servicios"><div class="wrap">
+ <div class="intro reveal">
+  <div><h2>Tu seguridad es nuestra prioridad</h2><p class="lead">Deja que nos encarguemos de llevarte a donde necesitas estar. Soluciones de transporte adaptadas a tu institución, tu empresa o tu próximo viaje.</p></div>
+  <div class="ctp"><svg><use href="#i-shield"/></svg><div><b>Permisos y normativa al día</b><span>Todas nuestras unidades cuentan con los permisos del Consejo de Transporte Público y cumplen la normativa vigente.</span></div></div>
+ </div>
+ <div class="svc" id="svc"></div>
+</div></section>
+
+<section class="band fleetb" id="flota"><div class="wrap">
+ <div class="head reveal"><div><h2>Encuentra la unidad justa para tu grupo</h2><p class="lead">Fotos reales de cada unidad. Escribe cuántos viajan y te mostramos primero las que les quedan a la medida, sin pagar asientos de más.</p></div></div>
+ <div class="tabs" id="tabs" role="group" aria-label="Filtrar por servicio"></div>
+ <div class="tools">
+  <div class="field"><label for="f-pax">¿Cuántos viajan?</label><input id="f-pax" type="number" min="1" max="500" inputmode="numeric" placeholder="Todos"></div>
+  <div class="field"><label for="f-sort">Ordenar</label><select id="f-sort"><option value="rec">Recomendado</option><option value="new">Más nuevas</option><option value="cap">Más plazas</option><option value="small">Menos plazas</option></select></div>
+ </div>
+ <div class="catd" id="catd" hidden></div>
+ <p class="fhint" id="fhint" aria-live="polite"></p>
+ <div class="units" id="units"></div>
+ <div class="more"><button class="btn line" type="button" id="more" hidden></button></div>
+</div></section>
+
+<section class="band quote" id="cotizar"><div class="wrap">
+ <div class="head"><div><h2>Arma tu boleto de cotización</h2><p class="lead">Llena los datos y mira cómo tu solicitud toma forma. Al final la envías por WhatsApp o por correo y te respondemos con precio y disponibilidad.</p></div></div>
+ <div class="qwrap">
+  <form class="form" id="qf" novalidate>
+   <fieldset><legend><i>1</i>Tipo de servicio</legend><div class="types" id="types"></div></fieldset>
+   <fieldset><legend><i>2</i>El viaje</legend>
+    <div class="g2">
+     <div><label for="f-from">Salida desde</label><input id="f-from" name="from" type="text" placeholder="Ej. Cariari, Guápiles" autocomplete="off"></div>
+     <div><label for="f-to">Destino</label><input id="f-to" name="to" type="text" placeholder="Ej. Volcán Arenal" autocomplete="off"></div>
+     <div><label for="f-date">Fecha de ida</label><input id="f-date" name="date" type="date"></div>
+     <div><label for="f-time">Hora de salida</label><input id="f-time" name="time" type="time" value="07:00"></div>
+     <div class="full"><label class="sw" for="f-round"><input id="f-round" name="round" type="checkbox" checked> Incluye regreso</label></div>
+     <div id="ret-w"><label for="f-ret">Fecha de regreso</label><input id="f-ret" name="ret" type="date"></div>
+     <div><label for="f-pax2">Pasajeros</label><input id="f-pax2" name="pax" type="number" min="1" max="500" inputmode="numeric" placeholder="Ej. 45"></div>
+     <div class="full"><label for="f-unit">Unidad preferida</label><select id="f-unit" name="unit"></select></div>
+    </div>
+   </fieldset>
+   <fieldset><legend><i>3</i>Tus datos</legend>
+    <div class="g2">
+     <div><label for="f-name">Nombre</label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="Nombre y apellido"></div>
+     <div><label for="f-phone">Teléfono</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="8888-8888"></div>
+     <div class="full"><label for="f-org">Institución o empresa (opcional)</label><input id="f-org" name="org" type="text" placeholder="Ej. Escuela de Cariari"></div>
+     <div class="full"><label for="f-notes">Detalles adicionales (opcional)</label><textarea id="f-notes" name="notes" placeholder="Paradas en el camino, equipaje, tiempo de espera, si necesitan micrófono…"></textarea></div>
+    </div>
+   </fieldset>
+   <p class="err" id="err" role="alert"></p>
+  </form>
+  <aside class="pass" aria-label="Vista previa de tu solicitud">
+   <div class="phd"><img src="img/logo.jpg" alt="TRACCSA" width="97" height="30"><span id="p-code">Boleto de cotización</span></div>
+   <div class="route"><div><small>Sale de</small><span id="p-from">Origen</span></div><svg><use href="#i-arrow"/></svg><div><small>Hacia</small><span id="p-to">Destino</span></div></div>
+   <div class="perf"></div>
+   <div class="rows">
+    <div><small>Servicio</small><b id="p-svc">—</b></div><div><small>Pasajeros</small><b id="p-pax">—</b></div>
+    <div><small>Ida</small><b id="p-date">—</b></div><div><small>Regreso</small><b id="p-ret">—</b></div>
+    <div><small>Unidad</small><b id="p-unit">La que nos recomienden</b></div><div><small>A nombre de</small><b id="p-name">—</b></div>
+   </div>
+   <div class="perf"></div>
+   <div class="acts">
+    <button class="btn sun" type="button" id="send-wa"><svg><use href="#i-wa"/></svg>Enviar por WhatsApp</button>
+    <button class="btn blue" type="button" id="copy">Copiar solicitud</button>
+    <a class="btn line" id="send-mail" href="mailto:viajes@traccsa.com">Enviar por correo</a>
+   </div>
+   <p class="note">¿Prefieres llamar? <b>2767-1141</b>. Tus datos quedan guardados solo en este navegador, por si vuelves luego.</p>
+  </aside>
+ </div>
+</div></section>
+
+<section class="band" id="destinos"><div class="wrap">
+ <div class="head reveal"><div><h2>Dónde hemos estado</h2><p class="lead">Instituciones, destinos y eventos a los que ya hemos llevado pasajeros. Toca una foto para verla en grande.</p></div></div>
+ <div class="dchips" id="dchips" role="group" aria-label="Filtrar destinos"></div>
+ <div class="dgrid" id="dgrid"></div>
+ <div class="more"><button class="btn line" type="button" id="dmore" hidden></button></div>
+</div></section>
+
+<section class="band revs" id="resenas"><div class="wrap">
+ <div class="head reveal"><div><h2>Lo que dicen nuestros clientes</h2><p class="lead">Reseñas reales publicadas en Google y Facebook.</p></div></div>
+ <div class="qs" id="qs"></div>
+</div></section>
+
+<section class="band" id="nosotros" style="background:var(--soft)"><div class="wrap">
+ <div class="story">
+  <div class="reveal">
+   <h2>Una empresa de familia, hecha en Cariari</h2>
+   <p class="lead">Mainor Campos y Hannia Castillo empezaron con pocas unidades y mucho esfuerzo, sirviendo a la comunidad de Cariari de Pococí y alrededores. Con los años sus hijos se integraron al negocio familiar, y hoy la empresa sigue con los mismos valores del primer día: seguridad, puntualidad y compromiso.</p>
+   <ol class="tl">
+    <li><b>Los inicios como TCC</b><span>Buses blancos con franja turquesa que la comunidad todavía recuerda.</span></li>
+    <li><b>De lo local a todo el país</b><span>Giras, excursiones y traslados a eventos en Costa Rica y Nicaragua.</span></li>
+    <li><b>Hoy, TRACCSA</b><span>Flota renovada, plantel propio en Astúa Pirie y la segunda generación al volante.</span></li>
+   </ol>
+  </div>
+  <div class="ph reveal"><img src="img/r/historia-tcc.jpg" alt="Conductores de la primera flota TCC junto a sus buses" loading="lazy"><span>La flota en sus inicios, como TCC</span></div>
+ </div>
+ <div class="mv">
+  <article class="reveal"><h3 class="k">Misión</h3><p>Nos dedicamos a proporcionar soluciones de transporte eficientes y seguras para satisfacer las necesidades cambiantes de nuestros clientes. Nos esforzamos por ofrecer experiencias excepcionales en cada viaje, ya sea para turistas que buscan descubrir destinos únicos o para trabajadores que necesitan trasladarse de manera confiable y cómoda. Nuestra misión es crear valor para nuestros clientes, empleados y comunidades a través de la calidad de nuestros servicios y el compromiso con prácticas sostenibles que respeten el medio ambiente.</p></article>
+  <article class="reveal"><h3 class="k">Visión</h3><p>Ser la compañía líder en el transporte de pasajeros, destacando por nuestra excelencia en servicios de turismo, excursiones, estudiantes y traslado de trabajadores, superando las expectativas de nuestros clientes a través de la innovación, la sostenibilidad y el compromiso con la seguridad.</p></article>
+ </div>
+ <div class="values">
+  <article class="v reveal"><img src="img/r/conductor.jpg" alt="Conductor de TRACCSA junto a su bus" loading="lazy"><div><h3>Conductores de confianza</h3><p>Choferes y acompañantes capacitados, que tratan a cada pasajero como a uno de la casa.</p></div></article>
+  <article class="v reveal"><img src="img/f/kl17-2.jpg" alt="Interior de un bus de turismo de TRACCSA" loading="lazy"><div><h3>Unidades en óptimas condiciones</h3><p>Una flota cuidada y lista para salir, con unidades para cada tipo de viaje.</p></div></article>
+  <article class="v reveal"><img src="img/r/reciclaje.jpg" alt="Equipo de TRACCSA junto a su guía de reciclaje" loading="lazy"><div><h3>Compromiso con el ambiente</h3><p>Clasificamos residuos en el plantel y trabajamos de la mano con la Municipalidad de Pococí.</p></div></article>
+ </div>
+</div></section>
+
+<section class="band" id="preguntas"><div class="wrap faqw">
+ <div class="reveal"><h2>Preguntas frecuentes</h2><p class="lead">¿Tienes otra duda? Escríbenos por WhatsApp o llámanos al 2767-1141.</p></div>
+ <div class="faq" id="faq"></div>
+</div></section>
+
+<section class="band" id="contacto" style="background:var(--soft)"><div class="wrap">
+ <div class="head reveal"><div><h2>Visítanos o escríbenos</h2><p class="lead">Estamos en Barrio San Marcos, Astúa Pirie de Cariari. ¡Esperamos verte pronto!</p></div></div>
+ <div class="contact">
+  <div class="place reveal"><img src="img/r/plantel.jpg" alt="" loading="lazy"><div class="b"><h3>Nuestro plantel</h3><p>Barrio San Marcos, Astúa Pirie de Cariari, Pococí, Limón</p>
+   <div class="links"><a href="https://waze.com/ul?ll=10.331784,-83.750243&navigate=yes" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-pin"/></svg>Abrir en Waze</a><a href="https://www.google.com/maps/dir/?api=1&destination=10.331784,-83.750243" target="_blank" rel="noopener"><svg width="18" height="18"><use href="#i-pin"/></svg>Google Maps</a></div></div></div>
+  <div class="cards">
+   <div class="c"><span class="k">Teléfono y correo</span><strong>2767-1141</strong><span>viajes@traccsa.com</span>
+    <div class="links"><a href="tel:+50627671141">Llamar</a><a href="https://wa.me/message/FXRTYP6XH2OIG1" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:viajes@traccsa.com">Escribir correo</a></div></div>
+   <div class="c"><span class="k" id="c-status">Horario de atención</span>
+    <table class="hours" id="hours"><tr data-d="1"><td>Lunes a viernes</td><td>7:00 a. m. – 5:30 p. m.</td></tr><tr data-d="6"><td>Sábado</td><td>7:00 a. m. – 5:00 p. m.</td></tr><tr data-d="0"><td>Domingo</td><td>Cerrado</td></tr></table>
+    <div class="links"><a href="https://www.facebook.com/share/1BDW3ChiuJ" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/transportes_traccsa" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@transportes_traccsa" target="_blank" rel="noopener">TikTok</a></div></div>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div><span class="chipl"><img src="img/logo.jpg" alt="TRACCSA" width="136" height="42"></span><p class="slog">Siempre en movimiento, siempre seguros.</p><p style="margin-top:6px">Transportes Campos Castillo S.A. · Cariari, Pococí, Costa Rica</p></div>
+  <div><h4>Servicios</h4><a href="#flota" data-cat="Turismo">Turismo y excursiones</a><a href="#flota" data-cat="Ejecutivo">Transporte ejecutivo</a><a href="#flota" data-cat="Estudiantes">Estudiantes</a><a href="#flota" data-cat="Trabajadores">Trabajadores</a><a href="#flota" data-cat="Materiales">Materiales y carga</a></div>
+  <div><h4>Empresa</h4><a href="#destinos">Dónde hemos estado</a><a href="#resenas">Reseñas</a><a href="#nosotros">Nuestra historia</a><a href="#preguntas">Preguntas frecuentes</a></div>
+  <div><h4>Contacto</h4><a href="tel:+50627671141">2767-1141</a><a href="mailto:viajes@traccsa.com">viajes@traccsa.com</a><a href="#cotizar">Cotizar un viaje</a></div>
+ </div>
+ <div class="legal"><span>© <span id="yr">2026</span> TRACCSA · Transportes Campos Castillo S.A.</span><span>Lunes a sábado desde las 7:00 a. m.</span></div>
+</footer>
+<div class="rfsig">
+ <a class="lock" href="https://rfcreativestudio.com/" title="RF Creative Studio" target="_blank" rel="noopener"><span><small>Esta página fue</small><b>hecha por</b></span><span class="flame"><img src="img/rf-logo.png" alt="RF Creative Studio" width="312" height="203"><img src="img/rf-logo.png" alt="" aria-hidden="true"></span></a>
+ <span class="tag2">RF Creative Studio · Ideas que conectan</span>
+ <p>Diseñamos páginas web, identidad de marca y publicidad para negocios de Costa Rica. ¿Quieres una página como esta para tu empresa?</p>
+ <a class="rfbtn" href="https://rfcreativestudio.com/" target="_blank" rel="noopener">Conoce a RF</a>
+</div>
+
+<a class="wa" href="https://wa.me/message/FXRTYP6XH2OIG1" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg><use href="#i-wa"/></svg></a>
+<nav class="mbar" aria-label="Acciones rápidas"><a href="tel:+50627671141"><svg><use href="#i-phone"/></svg>Llamar</a><a class="w" href="https://wa.me/message/FXRTYP6XH2OIG1" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a><a class="q" href="#cotizar">Cotizar viaje</a></nav>
+<div class="toast" id="toast" role="status"></div>
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="v-title">
+ <div class="vbox">
+  <div class="vgal"><span class="vcount" id="v-count"></span><div class="vtrack" id="v-track" tabindex="0" aria-label="Fotos"></div><button class="vnav p" type="button" id="v-prev" aria-label="Foto anterior">←</button><button class="vnav n" type="button" id="v-next" aria-label="Foto siguiente">→</button></div>
+  <div class="vinfo" id="v-info"></div>
+ </div>
+ <button class="vx" type="button" id="v-x" aria-label="Cerrar">×</button>
+</div>
+
+<script>
+{
+/* Para que WhatsApp abra con el mensaje ya escrito, pon aquí el número de WhatsApp de TRACCSA (solo dígitos, con 506). */
+const WHATSAPP_NUMERO='';
+const WA_LINK='https://wa.me/message/FXRTYP6XH2OIG1',MAIL='viajes@traccsa.com';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),4200)};
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const go=s=>{const el=document.querySelector(s);if(el)el.scrollIntoView({behavior:reduce?'auto':'smooth'})};
+
+/* servicios (texto tomado del sitio actual de TRACCSA) */
+const CATS={
+ Turismo:{t:'Turismo y excursiones',s:'Turismo',d:'Giras, excursiones y viajes grupales dentro y fuera del país, con la comodidad y seguridad que tu grupo merece.',img:'r/dinoland'},
+ Ejecutivo:{t:'Transporte ejecutivo',s:'Ejecutivo',d:'Traslados exclusivos, pensados para brindarte comodidad, discreción y puntualidad en cada trayecto.',img:'r/etai'},
+ Estudiantes:{t:'Transporte de estudiantes',s:'Estudiantes',d:'Traslado seguro y puntual hacia y desde los centros educativos, con conductores y acompañantes capacitados.',img:'r/estudiantes'},
+ Trabajadores:{t:'Transporte de trabajadores',s:'Trabajadores',d:'Traslado de colaboradores hacia sus centros de trabajo, con rutas y horarios adaptados a tu empresa.',img:'r/trabajadores'},
+ Materiales:{t:'Transporte de materiales',s:'Materiales',d:'Vagonetas para material, lastre y escombros, con un servicio ágil y seguro.',img:'r/materiales'},
+ Carga:{t:'Carga y mudanzas',s:'Carga y mudanzas',d:'Carga, menaje de casa y mudanzas, con el cuidado que tus pertenencias merecen.',img:'f/isuzu-1'}
+};
+const ORDER=Object.keys(CATS);
+/* flota: [categoría, nombre, año, capacidad, fotos, equipamiento, etiquetas] */
+const FULL=['Asientos reclinables','Aire acondicionado','Cargadores USB','Sistema de audio','Canasta para equipaje'];
+const F=(c,n,y,cap,ph,eq=[],tg=[])=>({cat:c,name:n,year:y,cap,ph:ph.map(p=>'f/'+p),eq,tg});
+const fleet=[
+ F('Turismo','Buseta Higer',2025,14,['higer25-1','higer25-2','higer25-3','higer25-4'],FULL),
+ F('Turismo','Buseta JAC',2026,17,['jac-1','jac-2','jac-3','jac-4']),
+ F('Turismo','Buseta Hyundai H350',2017,17,['h350-1','h350-2','h350-3','h350-4'],['Asientos reclinables','Aire acondicionado']),
+ F('Turismo','Buseta Toyota Coaster',2023,28,['coaster-1','coaster-2']),
+ F('Turismo','Buseta Hyundai County',2017,29,['county17-1','county17-2']),
+ F('Turismo','Buseta Hyundai County',2026,33,['county26-1'],['Aire acondicionado','Sistema de audio','Micrófono']),
+ F('Turismo','Bus Ankai',2025,30,['ankai-1']),
+ F('Turismo','Bus Dongfeng',2018,31,['dongfeng-1','dongfeng-2','dongfeng-3','dongfeng-4','dongfeng-5']),
+ F('Turismo','Bus King Long',2017,31,['kl17-1','kl17-2']),
+ F('Turismo','Bus Hino',2016,33,['hino-1','hino-2']),
+ F('Turismo','Bus Yaxing Coach',2025,47,['yaxing-1']),
+ F('Turismo','Bus Higer',2016,51,['higer16-1']),
+ F('Turismo','Bus Man Mascarello azul',2013,55,['mascaz-1','mascaz-2']),
+ F('Turismo','Bus Man Mascarello rojo',2013,55,['mascro-1','mascro-2','mascro-3']),
+ F('Turismo','Bus King Long',2020,57,['kl20-1']),
+ F('Turismo','Buseta Higer',2026,23,[],FULL),
+ F('Ejecutivo','Toyota Land Cruiser Prado',2026,6,['prado-1','prado-2'],['Vehículo ejecutivo']),
+ F('Ejecutivo','Toyota Fortuner',2022,6,['fortuner-1','fortuner-2'],['Vehículo ejecutivo']),
+ F('Estudiantes','Buseta Hyundai County',2012,29,['county12-1']),
+ F('Estudiantes','Bus Volkswagen',2009,47,['vw09e47-1']),
+ F('Estudiantes','Bus Volkswagen',2015,47,['vw15e47-1']),
+ F('Estudiantes','Bus Volkswagen',2015,50,['vw15e50-1']),
+ F('Estudiantes','Bus Mercedes Benz',2011,50,['mb11e50-1']),
+ F('Estudiantes','Bus Volkswagen',2009,53,['vw09e53-1','vw09e53-2']),
+ F('Estudiantes','Bus Higer',2011,53,['higer11e53-1']),
+ F('Estudiantes','Bus Volkswagen',2006,54,['vw06e54-1']),
+ F('Estudiantes','Bus Higer de dos pisos',2011,78,['higer78-1'],[],['Dos pisos']),
+ F('Trabajadores','Bus Mercedes Benz',2005,46,['mb05t46-1']),
+ F('Trabajadores','Bus Volkswagen',2007,49,['vw07t49-1']),
+ F('Trabajadores','Bus Mercedes Benz',2005,49,['mb05t49-1']),
+ F('Trabajadores','Bus Mercedes Benz',2007,49,['mb07t49-1']),
+ F('Trabajadores','Bus Mercedes Benz',2010,49,['mb10a-1']),
+ F('Trabajadores','Bus Mercedes Benz',2010,49,['mb10b-1']),
+ F('Trabajadores','Bus Daewoo',2008,49,['daewoo-1']),
+ F('Trabajadores','Bus Zhong Tong',2014,49,['zhongtong-1']),
+ F('Trabajadores','Bus Hengtong',2015,49,['hengtong-1']),
+ F('Trabajadores','Bus Mercedes Benz',2005,52,['mb05t52-1']),
+ F('Trabajadores','Bus Mercedes Benz',2009,52,['mb09t52-1']),
+ F('Trabajadores','Bus Higer',2012,53,['higer12t53-1']),
+ F('Trabajadores','Bus Higer',2014,53,['higer14-1']),
+ F('Trabajadores','Bus Mercedes Benz',2005,53,['mb05t53-1']),
+ F('Trabajadores','Bus Mercedes Benz',2007,53,['mb07t53-1']),
+ F('Trabajadores','Bus Higer',2011,54,['higer11t54-1']),
+ F('Trabajadores','Bus Volkswagen',2009,55,['vw09t55-1']),
+ F('Trabajadores','Bus Busscar',2007,57,['busscar-1']),
+ F('Materiales','Vagoneta Mack',2001,'12 m³',['mack01-1'],['Lastre','Escombros']),
+ F('Materiales','Vagoneta Mack',2002,'12 m³',['mack02-1'],['Lastre','Escombros']),
+ F('Carga','Camión Isuzu',2026,'9,5 m³',['isuzu-1'],['Mudanzas','Distribución']),
+ F('Carga','Pick-up Mitsubishi L200 4x4',null,4,['l200-1'],['Zonas de difícil acceso'])
+].map((u,i)=>{u.id=i;if(u.year>=2025&&!u.tg.length)u.tg=['Nuevo '+u.year];return u});
+const pax=u=>typeof u.cap==='number'&&u.cat!=='Carga'&&u.cat!=='Materiales';
+const people=fleet.filter(pax);
+const capTxt=u=>typeof u.cap==='number'?(u.cat==='Ejecutivo'||u.cat==='Carga'?u.cap+' pasajeros':u.cap+' plazas'):u.cap+' de carga';
+const label=u=>`${u.name}${u.year?' '+u.year:''} · ${capTxt(u)}`;
+$('#t-units').textContent=people.length;
+$('#t-range').textContent=`${Math.min(...people.map(u=>u.cap))}–${Math.max(...people.map(u=>u.cap))}`;
+
+/* tarjetas de servicios */
+$('#svc').innerHTML=ORDER.map(k=>{const c=CATS[k],us=fleet.filter(u=>u.cat===k);const caps=us.filter(u=>typeof u.cap==='number').map(u=>u.cap);
+ const cnt=k==='Materiales'||k==='Carga'?`${us.length} unidades`:`${us.length} unidades · ${Math.min(...caps)} a ${Math.max(...caps)} ${k==='Ejecutivo'?'pasajeros':'plazas'}`;
+ return `<article class="s reveal"><img src="img/${c.img}.jpg" alt="" loading="lazy"><div class="b"><span class="cnt">${cnt}</span><h3>${c.t}</h3><p>${c.d}</p><div class="acts"><button class="v" type="button" data-show="${k}">Ver unidades</button><a class="c" href="#cotizar" data-svc="${k}">Cotizar</a></div></div></article>`}).join('');
+
+/* encabezado: menú, sección activa y horario */
+$('#menu').addEventListener('click',()=>{const o=$('#nav').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)});
+$('#nav').addEventListener('click',e=>{if(e.target.tagName==='A'){$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded',false)}});
+const navIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['servicios','flota','cotizar','destinos','nosotros','contacto'].forEach(id=>navIO.observe(document.getElementById(id)));
+function status(){
+ const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Costa_Rica',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+ const d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),m=+p.hour*60+ +p.minute;
+ const close=d===0?0:d===6?1020:1050,open=d!==0&&m>=420&&m<close;
+ $('#dot').classList.toggle('on',open);$('#stxt').textContent=open?'Abierto ahora':'Cerrado ahora';
+ $('#c-status').textContent=open?'Abierto ahora · te atendemos hoy':'Cerrado ahora · deja tu solicitud y te contactamos';
+ const key=d===0?0:d===6?6:1;$$('#hours tr').forEach(r=>r.classList.toggle('today',+r.dataset.d===key));
+}
+status();setInterval(status,60000);
+$('#yr').textContent=new Date().getFullYear();
+
+/* catálogo de flota */
+let cat='Todas',all=false;const LIMIT=9;
+const tabsL=['Todas',...ORDER];
+$('#tabs').innerHTML=tabsL.map(c=>`<button type="button" class="tab" aria-pressed="${c===cat}" data-c="${c}">${c==='Todas'?'Todas':CATS[c].s} <small>${c==='Todas'?fleet.length:fleet.filter(u=>u.cat===c).length}</small></button>`).join('');
+function setCat(c){cat=c;all=false;$$('.tab').forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===c));drawFleet()}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)setCat(b.dataset.c)});
+$('#f-pax').addEventListener('input',()=>{all=false;drawFleet()});
+$('#f-sort').addEventListener('change',drawFleet);
+$('#more').addEventListener('click',()=>{all=true;drawFleet()});
+const photoHTML=u=>u.ph.length?`<img src="img/${u.ph[0]}.jpg" alt="${esc(u.name)} ${u.year||''}" loading="lazy"><span class="n"><svg><use href="#i-cam"/></svg>${u.ph.length} ${u.ph.length===1?'foto':'fotos'}</span>`:`<span class="sil"><svg viewBox="0 0 240 70"><use href="#v-van"/></svg></span><span class="soon">Fotos muy pronto</span>`;
+function drawFleet(){
+ const n=parseInt($('#f-pax').value,10),sort=$('#f-sort').value;
+ let list=fleet.filter(u=>cat==='Todas'||u.cat===cat);
+ let best=null,hint='';
+ if(n>0){
+  list=list.filter(u=>pax(u)&&u.cap>=n);
+  const maxCap=Math.max(...people.map(u=>u.cap));
+  hint=list.length?`${list.length} ${list.length===1?'unidad':'unidades'} donde caben ${n} personas. Te mostramos primero las más ajustadas a tu grupo.`:
+   n>maxCap?`Para ${n} personas combinamos varias unidades. Cotiza y te armamos la mejor opción.`:'En este servicio no hay unidades con ese espacio. Prueba con "Todas".';
+ }else hint=`${list.length} ${list.length===1?'unidad':'unidades'}${cat==='Todas'?' en la flota':''}.`;
+ const numCap=u=>typeof u.cap==='number'?u.cap:0;
+ if(sort==='new')list.sort((a,b)=>(b.year||0)-(a.year||0));
+ else if(sort==='cap')list.sort((a,b)=>numCap(b)-numCap(a));
+ else if(sort==='small'||(sort==='rec'&&n>0))list.sort((a,b)=>numCap(a)-numCap(b));
+ if(n>0&&list.length)best=list.reduce((m,u)=>u.cap<m?u.cap:m,Infinity);
+ const c=CATS[cat];$('#catd').hidden=!c;if(c)$('#catd').innerHTML=`<b>${c.t}.</b> ${c.d}`;
+ $('#fhint').textContent=hint;
+ const total=list.length;if(!all)list=list.slice(0,LIMIT);
+ $('#more').hidden=total<=list.length;$('#more').textContent=`Ver las ${total} unidades`;
+ $('#units').innerHTML=list.length?list.map(u=>{const tags=[...(best&&u.cap===best?['<span class="chip t">A tu medida</span>']:[]),...u.tg.map(t=>`<span class="chip">${esc(t)}</span>`),...(u.cat==='Ejecutivo'?['<span class="chip k">Ejecutivo</span>']:[])].join('');
+  return `<article class="u${best&&u.cap===best?' best':''}"><button class="ph" type="button" data-view="${u.id}" aria-label="Ver fotos de ${esc(u.name)}">${photoHTML(u)}<span class="chips">${tags}</span></button>
+  <div class="bd"><div class="meta"><span>${esc(CATS[u.cat].t)}</span><span>${u.year?'Modelo '+u.year:''}</span></div><h3>${esc(u.name)}</h3>
+  <div class="cap">${typeof u.cap==='number'?u.cap+' <small>'+(u.cat==='Ejecutivo'||u.cat==='Carga'?'pasajeros':'plazas')+'</small>':esc(u.cap)+' <small>de carga</small>'}</div>
+  ${u.eq.length?`<div class="eq">${u.eq.slice(0,3).map(x=>`<span>${esc(x)}</span>`).join('')}${u.eq.length>3?`<span>+${u.eq.length-3}</span>`:''}</div>`:''}
+  <div class="row"><button class="o" type="button" data-view="${u.id}">Ver ficha</button><button class="q" type="button" data-quote="${u.id}">Cotizar</button></div></div></article>`}).join(''):`<p class="empty">${esc(hint)}</p>`;
+}
+drawFleet();
+document.addEventListener('click',e=>{
+ const s=e.target.closest('[data-show]');if(s){setCat(s.dataset.show);go('#flota');return}
+ const fc=e.target.closest('footer [data-cat]');if(fc){setCat(fc.dataset.cat)}
+ const v=e.target.closest('[data-view]');if(v){openUnit(fleet[+v.dataset.view]);return}
+ const q=e.target.closest('[data-quote]');if(q){quoteUnit(fleet[+q.dataset.quote]);return}
+});
+
+/* visor de fotos (unidades y destinos) */
+let vPh=[],vi=0,lastFocus=null;
+const track=$('#v-track');
+function openViewer(photos,info,alt){lastFocus=document.activeElement;vPh=photos;vi=0;
+ track.innerHTML=photos.length?photos.map((p,i)=>`<img src="img/${p}.jpg" alt="${esc(alt)} · foto ${i+1}">`).join(''):`<img src="" alt="" style="display:none">`;
+ $('#v-info').innerHTML=info;$('#viewer').classList.add('on');document.body.style.overflow='hidden';
+ $('#v-prev').hidden=$('#v-next').hidden=photos.length<2;track.scrollLeft=0;vSync();$('#v-x').focus()}
+function vGo(i){if(!vPh.length)return;vi=(i+vPh.length)%vPh.length;track.scrollTo({left:vi*track.clientWidth,behavior:reduce?'auto':'smooth'})}
+function vSync(){vi=Math.round(track.scrollLeft/Math.max(1,track.clientWidth));$('#v-count').textContent=vPh.length?`${vi+1} / ${vPh.length}`:'Fotos muy pronto';$$('.thumbs button').forEach((b,j)=>b.setAttribute('aria-current',j===vi))}
+track.addEventListener('scroll',()=>requestAnimationFrame(vSync),{passive:true});
+$('#v-prev').addEventListener('click',()=>vGo(vi-1));$('#v-next').addEventListener('click',()=>vGo(vi+1));
+function closeViewer(){$('#viewer').classList.remove('on');document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
+$('#v-x').addEventListener('click',closeViewer);$('#viewer').addEventListener('click',e=>{if(e.target.id==='viewer')closeViewer()});
+document.addEventListener('keydown',e=>{if(!$('#viewer').classList.contains('on'))return;if(e.key==='Escape')closeViewer();if(e.key==='ArrowRight')vGo(vi+1);if(e.key==='ArrowLeft')vGo(vi-1)});
+$('#v-info').addEventListener('click',e=>{const t=e.target.closest('.thumbs button');if(t)vGo(+t.dataset.i);
+ const q=e.target.closest('[data-vq]');if(q){closeViewer();const v=q.dataset.vq;if(v.startsWith('u'))quoteUnit(fleet[+v.slice(1)]);else quoteDest(dest[+v.slice(1)])}});
+const thumbs=ph=>ph.length>1?`<div class="thumbs">${ph.map((p,i)=>`<button type="button" data-i="${i}" aria-label="Foto ${i+1}"><img src="img/${p}.jpg" alt=""></button>`).join('')}</div>`:'';
+function openUnit(u){
+ const c=CATS[u.cat];
+ openViewer(u.ph,`<span class="k">${esc(c.t)}</span><h3 id="v-title">${esc(u.name)}</h3>
+ <div class="specs"><div><small>Capacidad</small><b>${esc(capTxt(u))}</b></div><div><small>Modelo</small><b>${u.year||'—'}</b></div></div>
+ ${u.eq.length?`<div class="eq">${u.eq.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
+ <p>${esc(c.d)}</p>${thumbs(u.ph)}
+ <button class="btn sun" type="button" data-vq="u${u.id}">Cotizar esta unidad</button>`,u.name)}
+
+/* cotizador */
+const f=$('#qf');
+$('#types').innerHTML=ORDER.map((s,i)=>`<input type="radio" name="svc" id="t${i}" value="${s}"${i===0?' checked':''}><label for="t${i}">${s}</label>`).join('');
+const setSvc=s=>{const r=[...f.svc].find(x=>x.value===s);if(r)r.checked=true};
+function fillUnits(){
+ const s=f.svc.value,n=parseInt(f.pax.value,10),cur=$('#f-unit').value;
+ let opts=fleet.filter(u=>u.cat===s);
+ if(n>0&&pax(opts[0]||{}))opts=opts.filter(u=>u.cap>=n).sort((a,b)=>a.cap-b.cap);
+ $('#f-unit').innerHTML='<option value="">Que TRACCSA me recomiende la mejor</option>'+opts.map(u=>`<option value="${u.id}">${esc(label(u))}</option>`).join('');
+ if([...$('#f-unit').options].some(o=>o.value===cur))$('#f-unit').value=cur;
+}
+const fmtD=v=>v?new Date(v+'T12:00').toLocaleDateString('es-CR',{weekday:'short',day:'numeric',month:'short'}):'—';
+const fmtT=v=>v?new Date('2000-01-01T'+v).toLocaleTimeString('es-CR',{hour:'numeric',minute:'2-digit'}):'';
+function data(){const v=k=>f[k].value.trim();return{svc:f.svc.value,from:v('from'),to:v('to'),date:v('date'),time:v('time'),round:f.round.checked,ret:v('ret'),pax:v('pax'),unit:$('#f-unit').value,name:v('name'),phone:v('phone'),org:v('org'),notes:v('notes')}}
+const set=(id,t)=>{$(id).textContent=t};
+function update(){
+ const d=data();$('#ret-w').style.display=d.round?'':'none';
+ set('#p-from',d.from||'Origen');set('#p-to',d.to||'Destino');set('#p-svc',CATS[d.svc].t);set('#p-pax',d.pax?d.pax+' personas':'—');
+ set('#p-date',d.date?fmtD(d.date)+(d.time?', '+fmtT(d.time):''):'—');set('#p-ret',d.round?(d.ret?fmtD(d.ret):'Mismo día'):'Solo ida');
+ set('#p-unit',d.unit!==''?label(fleet[+d.unit]):'La que nos recomienden');set('#p-name',d.name||'—');
+ $('#send-mail').href=`mailto:${MAIL}?subject=${encodeURIComponent('Cotización de transporte · '+CATS[d.svc].t)}&body=${encodeURIComponent(msg())}`;
+ try{localStorage.setItem('traccsa-cot',JSON.stringify(d))}catch(e){}
+}
+function msg(){const d=data();return['Hola TRACCSA, quisiera una cotización:','',`• Servicio: ${CATS[d.svc].t}`,`• Salida: ${d.from||'por definir'}`,`• Destino: ${d.to||'por definir'}`,`• Ida: ${d.date?fmtD(d.date):'por definir'}${d.time?' a las '+fmtT(d.time):''}`,`• Regreso: ${d.round?(d.ret?fmtD(d.ret):'el mismo día'):'solo ida'}`,`• Pasajeros: ${d.pax||'por definir'}`,`• Unidad: ${d.unit!==''?label(fleet[+d.unit]):'la que me recomienden'}`,d.org?`• Institución o empresa: ${d.org}`:'',d.notes?`• Detalles: ${d.notes}`:'','',`${d.name}${d.phone?' · '+d.phone:''}`].filter((l,i,a)=>l!==''||a[i-1]!=='').join('\n')}
+function valid(){const d=data(),miss=[];if(!d.to)miss.push('destino');if(!d.date)miss.push('fecha');if(!d.name)miss.push('nombre');if(!d.phone)miss.push('teléfono');
+ $('#err').textContent=miss.length?'Falta completar: '+miss.join(', ')+'.':'';
+ if(miss.length){const k={destino:'to',fecha:'date',nombre:'name','teléfono':'phone'}[miss[0]];f[k].focus({preventScroll:false})}return!miss.length}
+async function copy(){try{await navigator.clipboard.writeText(msg());return true}catch(e){return false}}
+f.addEventListener('input',e=>{if(e.target.name==='svc'||e.target.name==='pax')fillUnits();if($('#err').textContent)$('#err').textContent='';update()});
+f.addEventListener('submit',e=>e.preventDefault());
+$('#copy').addEventListener('click',async()=>{if(!valid())return;toast(await copy()?'Solicitud copiada. Pégala donde quieras.':'No se pudo copiar; puedes enviarla por correo.')});
+$('#send-wa').addEventListener('click',async()=>{if(!valid())return;
+ if(WHATSAPP_NUMERO){location.href=`https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(msg())}`;return}
+ const ok=await copy();toast(ok?'Copiamos tu solicitud: pégala en el chat de WhatsApp que se abre.':'Abre el chat y escríbenos los datos de tu viaje.');
+ const a=document.createElement('a');a.href=WA_LINK;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()});
+$('#send-mail').addEventListener('click',e=>{if(!valid())e.preventDefault()});
+const today=new Date().toLocaleDateString('en-CA',{timeZone:'America/Costa_Rica'});
+['#f-date','#f-ret','#qk-date'].forEach(s=>$(s).min=today);
+$('#f-date').addEventListener('change',()=>{$('#f-ret').min=$('#f-date').value||today});
+try{const s=JSON.parse(localStorage.getItem('traccsa-cot')||'null');if(s){if(CATS[s.svc])setSvc(s.svc);['from','to','date','time','ret','pax','name','phone','org','notes'].forEach(k=>{if(s[k])f[k].value=s[k]});f.round.checked=s.round!==false;fillUnits();if(s.unit&&fleet[+s.unit])$('#f-unit').value=s.unit}else fillUnits()}catch(e){fillUnits()}
+update();
+function quoteUnit(u){setSvc(u.cat);fillUnits();$('#f-unit').value=String(u.id);if(pax(u)&&!f.pax.value)f.pax.value=u.cap;fillUnits();$('#f-unit').value=String(u.id);update();go('#cotizar');toast(`Elegiste ${u.name}${u.year?' '+u.year:''}. Completa los datos del viaje.`)}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-svc]');if(a){setSvc(a.dataset.svc);fillUnits();update()}});
+$('#quick').addEventListener('submit',e=>{e.preventDefault();const p=$('#qk-pax').value,dt=$('#qk-date').value,to=$('#qk-to').value.trim();
+ if(p)f.pax.value=p;if(dt)f.date.value=dt;if(to)f.to.value=to;fillUnits();update();go('#cotizar');setTimeout(()=>f.from.focus({preventScroll:true}),600)});
+
+/* destinos (tomados de las referencias del sitio actual de TRACCSA) */
+const DT=['Turismo','Estudiantil','Cruceros','Eventos','Ejecutivo','Carga y materiales'];
+const D=(t,place,desc,tipo,ph,svc)=>({t,place,desc,tipo,ph:ph.map(p=>'r/'+p),svc});
+const dest=[
+ D('Terminal Hernán Garrón Salazar','Limón','Traslado de pasajeros de cruceros.','Cruceros',['cruceros','cruceros2'],'Turismo'),
+ D('La Fortuna','Alajuela','Traslado de turismo nacional.','Turismo',['fortuna'],'Turismo'),
+ D('Museo de los Niños','San José','Traslado de viaje estudiantil.','Estudiantil',['museo'],'Estudiantes'),
+ D('Holiday Inn','Managua, Nicaragua','Traslados internacionales a Nicaragua para eventos deportivos.','Eventos',['managua'],'Turismo'),
+ D('Dinoland','Bajos del Toro, Alajuela','Excursión a Dino Land y Río Agrio.','Turismo',['dinoland'],'Turismo'),
+ D('Instituto Tecnológico de Costa Rica','Cartago','Traslados privados premium.','Ejecutivo',['tec'],'Ejecutivo'),
+ D('Palacio de los Deportes','Heredia','Traslado a evento deportivo.','Eventos',['palacio'],'Turismo'),
+ D('Parque Nacional Cahuita','Limón','Traslado de turismo nacional.','Turismo',['cahuita'],'Turismo'),
+ D('Sanatorio Dr. Carlos Durán Cartín','Cartago','Traslado de viaje estudiantil.','Estudiantil',['sanatorio'],'Estudiantes'),
+ D('Traslados turísticos','Costa Rica','Traslado turístico a grupos de extranjeros.','Turismo',['turistas'],'Turismo'),
+ D('Estadio Nacional','San José','Logística de traslado de una agrupación al festival.','Eventos',['estadio'],'Turismo'),
+ D('Paseo de los Turistas','Puntarenas','Traslado de turismo nacional.','Turismo',['puntarenas'],'Turismo'),
+ D('Escuela Técnica Agrícola e Industrial','San Carlos, Alajuela','Traslados privados premium.','Ejecutivo',['etai'],'Ejecutivo'),
+ D('La Quinta Sarapiquí Lodge','Sarapiquí, Heredia','Traslado de turismo nacional.','Turismo',['sarapiqui'],'Turismo'),
+ D('Actividades culturales','Costa Rica','Traslado de banda comunal.','Eventos',['cultural'],'Turismo'),
+ D('Parque Viva','Alajuela','Traslado a evento.','Eventos',['parqueviva'],'Turismo'),
+ D('Evento deportivo','Costa Rica','Traslado a evento deportivo.','Eventos',['deportivo'],'Turismo'),
+ D('Proyecto Geotérmico Borinquen','Guanacaste','Traslado de materiales del proyecto.','Carga y materiales',['borinquen'],'Materiales'),
+ D('Mudanzas','Costa Rica','Transporte de menaje de casa.','Carga y materiales',['mudanza'],'Carga')
+].map((d,i)=>{d.id=i;return d});
+let dcat='Todos',dall=false;const DL=9;
+$('#dchips').innerHTML=['Todos',...DT].map(c=>`<button type="button" class="tab" aria-pressed="${c===dcat}" data-d="${c}">${c} <small>${c==='Todos'?dest.length:dest.filter(d=>d.tipo===c).length}</small></button>`).join('');
+$('#dchips').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;dcat=b.dataset.d;dall=false;$$('#dchips .tab').forEach(x=>x.setAttribute('aria-pressed',x===b));drawDest()});
+$('#dmore').addEventListener('click',()=>{dall=true;drawDest()});
+function drawDest(){let l=dest.filter(d=>dcat==='Todos'||d.tipo===dcat);const tot=l.length;if(!dall)l=l.slice(0,DL);
+ $('#dmore').hidden=tot<=l.length;$('#dmore').textContent=`Ver los ${tot} destinos`;
+ $('#dgrid').innerHTML=l.map(d=>`<button class="d" type="button" data-dest="${d.id}"><span class="im"><img src="img/${d.ph[0]}.jpg" alt="${esc(d.t)}" loading="lazy"><span class="pin"><svg><use href="#i-pin"/></svg><span>${esc(d.place)}</span></span></span><span class="tx"><span class="tg">${esc(d.tipo)}</span><b>${esc(d.t)}</b><span>${esc(d.desc)}</span></span></button>`).join('')}
+drawDest();
+$('#dgrid').addEventListener('click',e=>{const b=e.target.closest('[data-dest]');if(!b)return;const d=dest[+b.dataset.dest];
+ openViewer(d.ph,`<span class="k">${esc(d.tipo)}</span><h3 id="v-title">${esc(d.t)}</h3><p><b>${esc(d.place)}</b><br>${esc(d.desc)}</p>${thumbs(d.ph)}<button class="btn sun" type="button" data-vq="d${d.id}">Cotizar un viaje así</button>`,d.t)});
+function quoteDest(d){setSvc(d.svc);fillUnits();if(d.place!=='Costa Rica')f.to.value=`${d.t}, ${d.place}`;update();go('#cotizar')}
+
+/* reseñas (textuales, tal como aparecen en el sitio actual) */
+const star='<svg><use href="#i-star"/></svg>'.repeat(5);
+$('#qs').innerHTML=[['Una empresa muy seria y de mucha responsabilidad donde la puntualidad y el buen trato es lo primero','Orlando Salazar','Google'],['Empresa muy bendecida, gran familia y excelentes choferes','Elsaborde La Leña','Facebook'],['Muchas bendiciones, y muchísimas gracias por la colaboración que siempre me brindan en sus excelentes unidades','Excursiones Fofito','Facebook'],['Excelente servicio al cliente y muy buenos condiciones en transporte','Kat Tica','Google'],['Es una empresa muy responsable','Jossimar Bravo','Google'],['Excelente trabajo','Ramos Ameth','Facebook']]
+ .map(q=>`<figure class="q reveal"><span class="st" aria-hidden="true">${star}</span><blockquote>“${q[0]}”</blockquote><figcaption><i>${q[1].trim()[0]}</i><span><b>${q[1]}</b>Reseña en ${q[2]}</span></figcaption></figure>`).join('');
+
+/* preguntas frecuentes */
+$('#faq').innerHTML=[
+ ['¿El servicio incluye conductor?','Sí. Todas nuestras unidades salen con un conductor de TRACCSA, capacitado y con experiencia. Tú solo te preocupas por tu grupo.'],
+ ['¿Hasta dónde viajan?','A cualquier parte de Costa Rica y también fuera del país: ya hemos llevado grupos a eventos en Managua, Nicaragua.'],
+ ['¿Cómo sé qué unidad necesito?','En la sección de flota escribe cuántas personas viajan y te mostramos las unidades donde caben todos. Si tienes dudas, en la cotización elige "Que TRACCSA me recomiende la mejor".'],
+ ['¿Con cuánto tiempo debo reservar?','Entre antes, mejor, sobre todo para giras de fin de año y temporada alta. Escríbenos y te confirmamos la disponibilidad.'],
+ ['¿Las unidades tienen permisos?','Sí. Todas nuestras unidades cuentan con los permisos del Consejo de Transporte Público y cumplen la normativa vigente.'],
+ ['¿Pueden hacer paradas o esperar al grupo?','Indícalo en los detalles de la cotización, con las paradas y el tiempo de espera, y lo tomamos en cuenta en el precio que te enviamos.'],
+ ['¿También transportan carga?','Sí. Tenemos vagonetas para material, lastre y escombros, y un camión para mudanzas y distribución.']
+].map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+
+/* aparición suave */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+const watch=()=>$$('.reveal:not(.in)').forEach(el=>io.observe(el));watch();
+new MutationObserver(watch).observe(document.body,{childList:true,subtree:true});
+}
+</script>
+</body>
+</html>
